@@ -2643,6 +2643,7 @@ internal class Program
                                 dict.Add(prop.Name, prop.GetValue(item));
                             }
                         }
+                        dict["HivePath"] = DisplayPath(hivePath);
                         writer.WriteLine(dict.ToJson());
                     }
                 }
@@ -2657,21 +2658,20 @@ internal class Program
             CsvOptions with { HasHeader = exists == false });
 
         //the row types come from the plugins, so they are written by reflection, as CsvHelper 33's AutoMap did
-        csvWriter.WriteRecords(plugin.Values.Cast<object>(), new PluginCsvWriter(plugin.Values[0].GetType()));
+        csvWriter.WriteRecords(plugin.Values.Cast<object>(), new PluginCsvWriter(plugin.Values[0].GetType(), DisplayPath(hivePath)));
 
 
         return outFile;
     }
 
+    /// <summary>A hive's path as the output shows it: one from a volume shadow copy starts with VSS instead of the link's folder</summary>
+    private static string DisplayPath(string hivePath)
+    {
+        return hivePath.StartsWith(VssDir) ? $"VSS{hivePath.Replace($"{VssDir}\\", "")}" : hivePath;
+    }
+
     private static BatchCsvOut BuildBatchCsvOut(RegistryKey regKey, Key key, string hivePath, KeyValue regVal, string dt)
     {
-        var path = hivePath;
-
-        if (hivePath.StartsWith(VssDir))
-        {
-            path = $"VSS{hivePath.Replace($"{VssDir}\\", "")}";
-        }
-
         var rebOut = new BatchCsvOut
         {
             ValueName = regVal == null ? "" : regVal.ValueName,
@@ -2679,7 +2679,7 @@ internal class Program
             Description = key.Description,
             Category = key.Category,
             Comment = key.Comment,
-            HivePath = path,
+            HivePath = DisplayPath(hivePath),
             HiveType = key.HiveType.ToString(),
             KeyPath = regKey.KeyPath,
             LastWriteTimestamp = regKey.LastWriteTime,

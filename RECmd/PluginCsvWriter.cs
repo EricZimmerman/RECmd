@@ -16,7 +16,8 @@ namespace RECmd;
 ///         <item>BatchKeyPath* moved to index 0 and BatchValueName* to index 1, then sorted as 33 sorted them (List.Sort);</item>
 ///         <item>properties whose type is another class (none in the current plugins) as that class's columns, after the others;</item>
 ///         <item>dates in <see cref="Program.dtf" /> (current culture), True/False, enums by name, byte arrays as 0x and hex,
-///         other values in their default format with the invariant culture, null as an empty field.</item>
+///         other values in their default format with the invariant culture, null as an empty field;</item>
+///         <item>HivePath, which is not from the plugin, last.</item>
 ///     </list>
 ///     A source generated record type can't be used: the row types are only known at run time.
 /// </summary>
@@ -24,9 +25,11 @@ internal sealed class PluginCsvWriter : CsvRecordWriter<object>
 {
     private readonly List<Column> _columns;
 
-    public PluginCsvWriter(Type rowType)
+    /// <param name="hivePath">Written as the last column, HivePath (#127: with --csvf the rows of all hives go to one file)</param>
+    public PluginCsvWriter(Type rowType, string hivePath)
     {
         _columns = Columns(rowType, null, 0);
+        _columns.Add(new Column("HivePath", _ => hivePath));
     }
 
     public override int FieldCount => _columns.Count;

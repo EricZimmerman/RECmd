@@ -5,6 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Overview
 
 - **`RECmd`**: command line Registry access (`net472;net10.0`): searches (`--sa/--sk/--sv/--sd/--ss`), key dumps (`--kn`), and batch mode (`--bn` with a `.reb` YAML file from `BatchExamples`, to CSV or JSON). Plugins (`RegistryPlugin.*.dll` in the `Plugins` folder next to it, from the RegistryPlugins repo) parse the values they know; their rows have `(plugin)` as the value type, and `DumpPluginValues` writes each plugin's full output to a timestamped folder.
+  - The plugin files' last column (and JSON field) is `HivePath`, added by RECmd, not the plugin (#127). Timeline Explorer matches these files by their whole header line: a change to it needs TLEFilePlugins (all 69 `Recmd*` plugins, `CurrentHeaders.tsv`, layouts) in the same release.
 - **`rla`**: replays transaction logs and saves the hives (`--out`). `OutputNames` decides where: under the hive's own path (default), or flat with `--nop` (`--cn` names profile hives `drive_profile_name`; a name taken in the run gets `_2`).
 - Both open hives with the Registry package and plugins build on the RegistryPluginBase package (RegistryPlugins repo); fixes to hive or log handling belong in Registry, followed by a package bump here. Input may be corrupt or hostile.
 - `BatchExamples`: batch files maintained mostly by the community; `verify.yml` lints them with yamllint (`.yamllint`). `--sync` downloads them from this repo's master.
