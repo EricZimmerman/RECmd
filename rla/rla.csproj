@@ -8,7 +8,7 @@
         <Product>rla</Product>
         <Description>Registry Transaction Log Apply</Description>
         <Copyright>Eric R. Zimmerman 2027</Copyright>
-        <Version>2026.10.1</Version>
+        <Version>2027.1.1</Version>
         <IsPackable>false</IsPackable>
         <LangVersion>10</LangVersion>
     </PropertyGroup>

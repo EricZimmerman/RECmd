@@ -7,7 +7,7 @@ don't apply transaction logs themselves.
 
 | | |
 |---|---|
-| **Version** | RECmd 2026.12.0 &middot; rla 2026.10.1 |
+| **Version** | RECmd 2027.1.1 &middot; rla 2027.1.1 |
 | **Download** | RECmd: [.NET 10](https://download.ericzimmermanstools.com/net/RECmd.zip) (recommended) &middot; [.NET Framework 4.7.2](https://download.ericzimmermanstools.com/RECmd.zip)<br>rla: [.NET 10](https://download.ericzimmermanstools.com/net/rla.zip) (recommended) &middot; [.NET Framework 4.7.2](https://download.ericzimmermanstools.com/rla.zip) |
 | **All tools** | [ericzimmerman.github.io](https://ericzimmerman.github.io) or [Get-ZimmermanTools](https://download.ericzimmermanstools.com/Get-ZimmermanTools.zip), which downloads them all and keeps them current |
 | **Changes** | [ChangeLog](https://ericzimmerman.github.io/changelog/) |
@@ -158,11 +158,12 @@ instead of overwriting it.
 | `0` | Success. Damaged hives are reported (as could not be processed) but are not a failure, nor is nothing to do (no hives found, `--kn` or `--vn` not found) |
 | `1` | The tool failed: invalid arguments or batch file, a missing `-f` or `-d` path, a hive or its logs that can't be read, a dirty hive without its transaction logs (RECmd without `--nl`, rla with `--ca false`), output that can't be written, or (RECmd batch mode) a plugin that throws or can't be loaded. Folders under `-d` that can't be read are reported (`Unable to read folder <path>: <reason>`) and the rest is still processed |
 
-## What's new in 2026.12
+## What's new in 2027.1
 
 - Batch mode: the plugin detail files (CSV and JSON) have a new last column, `HivePath`, so rows can be told apart when
   `--csvf` or `--jsonf` puts the rows of several hives in one file (#127). Timeline Explorer needs its current plugins to
   open them with their own layout.
+- Updated libraries (YamlDotNet 18.1.2 fixes CVE-2026-142212).
 
 ## What's new in 2026.11
 
